@@ -1,59 +1,59 @@
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 
-function buildRidge({ width, depth, segX, segZ, height, step, base, snow, phase, z, y }) {
-  const geometry = new THREE.PlaneGeometry(width, depth, segX, segZ)
-  geometry.rotateX(-Math.PI / 2)
-  const pos = geometry.attributes.position
-  const colors = []
-  const cBase = new THREE.Color(base)
-  const cSnow = new THREE.Color(snow)
-  const tmp = new THREE.Color()
-
-  for (let i = 0; i < pos.count; i += 1) {
-    const x = pos.getX(i)
-    const zz = pos.getZ(i)
-    const t = (zz + depth / 2) / depth // 0 front, 1 back
-    const ridge =
-      0.74 +
-      0.2 * Math.sin(x * 0.075 + phase) +
-      0.11 * Math.sin(x * 0.19 + phase * 1.6) +
-      0.05 * Math.cos(x * 0.42 - phase * 0.8)
-    let h = height * Math.max(0, ridge) * Math.pow(t, 1.15)
-    h = Math.round(h / step) * step
-    pos.setY(i, h)
-    const mix = THREE.MathUtils.clamp(h / (height * 1.02), 0, 1)
-    tmp.copy(cBase).lerp(cSnow, Math.pow(mix, 3.2))
-    colors.push(tmp.r, tmp.g, tmp.b)
-  }
-  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3))
-  geometry.computeVertexNormals()
-
-  const material = new THREE.MeshStandardMaterial({
-    vertexColors: true,
-    flatShading: true,
-    roughness: 0.96,
-    metalness: 0,
-  })
-  const mesh = new THREE.Mesh(geometry, material)
-  mesh.position.set(0, y, z)
-  return mesh
-}
+const LAYERS = [
+  {
+    z: -70,
+    color: '#d9c6a8',
+    snow: '#fbf7ee',
+    snowRatio: 0.3,
+    peaks: [
+      [-64, 30, 20], [-38, 36, 22], [-12, 28, 19], [16, 34, 21], [44, 27, 18], [70, 31, 20],
+    ],
+  },
+  {
+    z: -52,
+    color: '#c39a72',
+    snow: '#f4e8d4',
+    snowRatio: 0.26,
+    peaks: [
+      [-58, 22, 15], [-30, 26, 16], [-2, 20, 14], [28, 24, 16], [56, 19, 14],
+    ],
+  },
+  {
+    z: -36,
+    color: '#9c6a48',
+    snow: '#e2c9a8',
+    snowRatio: 0.18,
+    peaks: [
+      [-50, 15, 12], [-20, 18, 13], [10, 14, 11], [40, 16, 12], [66, 13, 11],
+    ],
+  },
+  {
+    z: -20,
+    color: '#52683f',
+    snow: '#8a9a63',
+    snowRatio: 0.1,
+    peaks: [
+      [-56, 8, 14], [-24, 9, 15], [8, 7, 13], [38, 8.5, 14], [64, 7, 12],
+    ],
+  },
+]
 
 export default function Mountains3D({ className = '' }) {
   const hostRef = useRef(null)
 
   useEffect(() => {
     const host = hostRef.current
-    if (!host) return
+    if (!host) return undefined
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     const scene = new THREE.Scene()
-    scene.fog = new THREE.Fog(0xf5ebdb, 34, 128)
+    scene.fog = new THREE.Fog(0xf5ebdb, 75, 210)
 
-    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 220)
-    camera.position.set(0, 5.4, 25)
-    camera.lookAt(0, 2.4, 0)
+    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 260)
+    camera.position.set(0, 8.2, 34)
+    camera.lookAt(0, 5.2, 0)
 
     let renderer
     try {
@@ -67,43 +67,84 @@ export default function Mountains3D({ className = '' }) {
     renderer.domElement.style.display = 'block'
     host.appendChild(renderer.domElement)
 
-    const hemi = new THREE.HemisphereLight(0xfff4e2, 0x7a563c, 1.25)
-    const sunLight = new THREE.DirectionalLight(0xffe0b4, 1.15)
-    sunLight.position.set(-22, 26, 12)
-    scene.add(hemi, sunLight)
+    scene.add(new THREE.HemisphereLight(0xfff5e6, 0x7d5a40, 1.35))
+    const sunLight = new THREE.DirectionalLight(0xffe2b8, 1.1)
+    sunLight.position.set(-30, 34, 6)
+    scene.add(sunLight)
 
-    // sun disc + halo
-    const sunGeo = new THREE.CircleGeometry(5.4, 64)
-    const sunMat = new THREE.MeshBasicMaterial({ color: 0xf7c976, transparent: true, opacity: 0.9 })
+    const disposables = []
+
+    // sun + halo
+    const sunGeo = new THREE.CircleGeometry(6.5, 64)
+    const sunMat = new THREE.MeshBasicMaterial({ color: 0xf8cd85, transparent: true, opacity: 0.85 })
     const sun = new THREE.Mesh(sunGeo, sunMat)
-    sun.position.set(-21, 16, -76)
-    const haloGeo = new THREE.CircleGeometry(13, 64)
-    const haloMat = new THREE.MeshBasicMaterial({ color: 0xf7d9a8, transparent: true, opacity: 0.22 })
+    sun.position.set(-30, 24, -120)
+    const haloGeo = new THREE.CircleGeometry(15, 64)
+    const haloMat = new THREE.MeshBasicMaterial({ color: 0xf9dcb0, transparent: true, opacity: 0.2 })
     const halo = new THREE.Mesh(haloGeo, haloMat)
-    halo.position.set(-21, 16, -76.5)
+    halo.position.set(-30, 24, -121)
     scene.add(halo, sun)
+    disposables.push(sunGeo, sunMat, haloGeo, haloMat)
 
-    const ridges = [
-      buildRidge({ width: 260, depth: 70, segX: 190, segZ: 34, height: 19, step: 0.6, base: '#d3bd9d', snow: '#fbf6ec', phase: 0.7, z: -84, y: -7 }),
-      buildRidge({ width: 220, depth: 58, segX: 170, segZ: 30, height: 14, step: 0.5, base: '#bd9670', snow: '#f2e6d1', phase: 2.1, z: -60, y: -6.4 }),
-      buildRidge({ width: 190, depth: 46, segX: 150, segZ: 26, height: 9, step: 0.4, base: '#96674a', snow: '#dcc4a4', phase: 3.6, z: -38, y: -5.8 }),
-      buildRidge({ width: 165, depth: 34, segX: 130, segZ: 20, height: 4.8, step: 0.3, base: '#4e6641', snow: '#82955b', phase: 5.2, z: -18, y: -5.2 }),
-    ]
-    ridges.forEach((r) => scene.add(r))
+    // ground
+    const groundGeo = new THREE.PlaneGeometry(400, 200)
+    const groundMat = new THREE.MeshBasicMaterial({ color: 0xefe1c9 })
+    const ground = new THREE.Mesh(groundGeo, groundMat)
+    ground.rotation.x = -Math.PI / 2
+    ground.position.y = -8.4
+    scene.add(ground)
+    disposables.push(groundGeo, groundMat)
 
-    // dust / snow motes
-    const moteCount = 140
+    const buildPeak = (x, h, r, z, color, snow, snowRatio, tilt) => {
+      const group = new THREE.Group()
+      const geo = new THREE.ConeGeometry(r, h, 7, 1)
+      const mat = new THREE.MeshStandardMaterial({ color, flatShading: true, roughness: 0.96, metalness: 0 })
+      const peak = new THREE.Mesh(geo, mat)
+      peak.position.y = h / 2
+      peak.scale.set(1.25, 1, 0.85)
+      peak.rotation.y = tilt
+      group.add(peak)
+
+      const capH = h * snowRatio
+      const capGeo = new THREE.ConeGeometry(r * (1 - snowRatio * 0.75), capH, 7, 1)
+      const capMat = new THREE.MeshStandardMaterial({ color: snow, flatShading: true, roughness: 0.9 })
+      const cap = new THREE.Mesh(capGeo, capMat)
+      cap.position.y = h - capH / 2 - 0.15
+      cap.scale.set(1.25, 1, 0.85)
+      cap.rotation.y = tilt
+      group.add(cap)
+
+      group.position.set(x, -8.4, z)
+      disposables.push(geo, mat, capGeo, capMat)
+      return group
+    }
+
+    LAYERS.forEach((layer, li) => {
+      layer.peaks.forEach(([x, h, r], i) => {
+        const tilt = (i * 1.13 + li * 0.6) % Math.PI
+        const jx = (i % 2 === 0 ? 1 : -1) * (2 + (i % 3))
+        const jz = ((i * 7) % 9) - 4
+        const jh = h * (0.86 + ((i * 3) % 5) * 0.07)
+        const peak = buildPeak(x + jx, jh, r * (0.9 + ((i * 5) % 4) * 0.06), layer.z + jz, layer.color, layer.snow, layer.snowRatio, tilt)
+        peak.rotation.z = ((i % 3) - 1) * 0.03
+        scene.add(peak)
+      })
+    })
+
+    // dust motes
+    const moteCount = 120
     const motePos = new Float32Array(moteCount * 3)
     for (let i = 0; i < moteCount; i += 1) {
-      motePos[i * 3] = (Math.random() - 0.5) * 90
-      motePos[i * 3 + 1] = Math.random() * 26
-      motePos[i * 3 + 2] = (Math.random() - 0.5) * 60 - 6
+      motePos[i * 3] = (Math.random() - 0.5) * 120
+      motePos[i * 3 + 1] = Math.random() * 30 - 4
+      motePos[i * 3 + 2] = (Math.random() - 0.5) * 70 - 10
     }
     const moteGeo = new THREE.BufferGeometry()
     moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3))
-    const moteMat = new THREE.PointsMaterial({ color: 0xfff3e0, size: 0.14, transparent: true, opacity: 0.4, depthWrite: false })
+    const moteMat = new THREE.PointsMaterial({ color: 0xfff4e2, size: 0.22, transparent: true, opacity: 0.45, depthWrite: false })
     const motes = new THREE.Points(moteGeo, moteMat)
     scene.add(motes)
+    disposables.push(moteGeo, moteMat)
 
     const pointer = { x: 0, y: 0 }
     const onPointer = (e) => {
@@ -127,38 +168,25 @@ export default function Mountains3D({ className = '' }) {
     let raf = 0
     const render = () => {
       const t = clock.getElapsedTime()
-      const scroll = Math.min(window.scrollY / Math.max(window.innerHeight, 1), 1.4)
-      const targetX = pointer.x * 1.4 + Math.sin(t * 0.08) * 0.5
-      const targetY = 5.4 + pointer.y * -0.35 + scroll * 1.4
+      const scroll = Math.min(window.scrollY / Math.max(window.innerHeight, 1), 1.2)
+      const targetX = pointer.x * 1.6 + Math.sin(t * 0.09) * 0.6
+      const targetY = 8.2 - pointer.y * 0.4 + scroll * 1.2
       camera.position.x += (targetX - camera.position.x) * 0.035
       camera.position.y += (targetY - camera.position.y) * 0.05
-      camera.lookAt(0, 2.4 + scroll * 0.6, 0)
-      motes.rotation.y = t * 0.012
-      motes.position.y = Math.sin(t * 0.25) * 0.4
+      camera.lookAt(0, 5.2 + scroll * 0.6, 0)
+      motes.rotation.y = t * 0.01
       renderer.render(scene, camera)
       raf = window.requestAnimationFrame(render)
     }
 
-    if (reduced) {
-      renderer.render(scene, camera)
-    } else {
-      render()
-    }
+    if (reduced) renderer.render(scene, camera)
+    else render()
 
     return () => {
       window.cancelAnimationFrame(raf)
       window.removeEventListener('pointermove', onPointer)
       ro.disconnect()
-      ridges.forEach((r) => {
-        r.geometry.dispose()
-        r.material.dispose()
-      })
-      moteGeo.dispose()
-      moteMat.dispose()
-      sunGeo.dispose()
-      sunMat.dispose()
-      haloGeo.dispose()
-      haloMat.dispose()
+      disposables.forEach((d) => d.dispose())
       renderer.dispose()
       if (renderer.domElement.parentNode === host) host.removeChild(renderer.domElement)
     }
