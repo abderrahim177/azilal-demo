@@ -68,3 +68,10 @@ html[dir='rtl'] .marquee-track { animation-direction: reverse; }
   .animate-floaty, .animate-rise, .marquee-track { animation: none !important; }
   html { scroll-behavior: auto; }
 }
+
+@keyframes kenburns {
+  from { transform: scale(1.02) translate3d(0, 0, 0); }
+  to { transform: scale(1.16) translate3d(-1.6%, -2.4%, 0); }
+}
+.hero-photo { animation: kenburns 28s ease-in-out infinite alternate; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .hero-photo { animation: none !important; } }

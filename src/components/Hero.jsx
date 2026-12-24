@@ -1,6 +1,6 @@
 import { ui } from '../data/content'
 import { useLang } from '../i18n/LanguageProvider'
-import Mountains3D from './Mountains3D'
+import HeroPhoto from './HeroPhoto'
 import { Arrow, Pin } from './Icons'
 import { MotifBand } from './Motif'
 
@@ -42,11 +42,16 @@ export default function Hero() {
           </div>
 
           <div className="relative animate-rise" style={{ animationDelay: '140ms' }}>
-            <div className="relative overflow-hidden rounded-[1.75rem] border border-ink/10 card-shadow">
-              <Mountains3D className="h-[320px] w-full sm:h-[380px] lg:h-[460px]" />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#f0e4d0]/90 to-transparent" />
-              <div className="absolute bottom-4 start-4 rounded-full bg-bone/85 px-3 py-1.5 text-[11px] tracking-wide text-ink/70 backdrop-blur">
-                {lang === 'ar' ? 'الأطلس المتوسط · 1351 م' : 'Haut Atlas · 1 351 m'}
+            <div className="relative h-[340px] overflow-hidden rounded-[1.75rem] border border-ink/10 card-shadow sm:h-[400px] lg:h-[480px]">
+              <HeroPhoto alt={lang === 'ar' ? 'قمم الأطلس المتوسط المكسوة بالثلج فوق وادي آيت بوغومز' : 'Les sommets enneigés du Haut Atlas au-dessus de la vallée d’Aït Bouguemez'} />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/5 to-transparent" />
+              <div className="absolute inset-x-4 bottom-4 flex flex-col items-start gap-2 sm:flex-row sm:items-end sm:justify-between">
+                <span className="rounded-full bg-bone/90 px-3 py-1.5 text-[11px] tracking-wide text-ink/75 backdrop-blur">
+                  {lang === 'ar' ? 'الأطلس المتوسط · 1351 م' : 'Haut Atlas · 1 351 m'}
+                </span>
+                <p className="rounded bg-ink/30 px-1.5 py-0.5 text-[10px] text-bone/90 backdrop-blur-sm">
+                  {lang === 'ar' ? 'صورة: *pascal* · ويكيميديا كومنز · CC BY 2.0' : 'Photo : *pascal* · Wikimedia Commons · CC BY 2.0'}
+                </p>
               </div>
             </div>
             <div className="pointer-events-none absolute -bottom-3 -z-10 hidden h-24 w-[85%] rounded-[2rem] bg-clay/10 blur-2xl lg:block" aria-hidden="true" />
