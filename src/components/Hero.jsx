@@ -11,7 +11,8 @@ export default function Hero() {
   return (
     <section id="accueil" className="relative isolate min-h-[100svh] overflow-hidden bg-gradient-to-b from-[#f9f4ea] via-[#f5ecdd] to-[#efe2cd]">
       <Mountains3D className="pointer-events-none absolute inset-0 -z-10 h-full w-full" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-56 bg-gradient-to-t from-bone via-bone/70 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[72%] bg-gradient-to-t from-bone via-bone/90 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(120%_80%_at_50%_100%,rgba(247,241,230,0.95)_0%,rgba(247,241,230,0.55)_45%,rgba(247,241,230,0)_75%)]" />
 
       <div className="mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-5 pb-10 pt-32 md:px-10 md:pb-16">
         <div className="animate-rise max-w-3xl">
