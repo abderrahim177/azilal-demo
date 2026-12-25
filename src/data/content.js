@@ -16,6 +16,7 @@ import demnate from '../assets/img/demnate.webp'
 import azilalCity from '../assets/img/azilal-city.webp'
 import azilalOlive from '../assets/img/azilal-ville.webp'
 import azilalMountains from '../assets/img/azilal-mountains.webp'
+import heroAtlas from '../assets/img/hero-atlas.webp'
 
 export const images = {
   hero: heroImg,
@@ -24,12 +25,54 @@ export const images = {
   azilalCity, azilalOlive, azilalMountains,
 }
 
+// Photos du carrousel du héros : lieux réels de la province d'Azilal.
+// Toutes sous licence libre via Wikimedia Commons (liste détaillée : photoCredits, pied de page).
+export const heroSlides = [
+  {
+    id: 'bouguemez',
+    img: heroAtlas,
+    fr: { name: 'Vallée d’Aït Bouguemez', place: 'Haut Atlas · 1 800 à 2 000 m' },
+    ar: { name: 'وادي آيت بوغومز', place: 'الأطلس المتوسط · 1800 إلى 2000 م' },
+  },
+  {
+    id: 'ouzoud',
+    img: ouzoudCascade,
+    fr: { name: 'Cascades d’Ouzoud', place: '110 m de chute · 32 km d’Azilal' },
+    ar: { name: 'شلالات أوزود', place: 'شلال 110 م · 32 كم من أزيلال' },
+  },
+  {
+    id: 'bin-el-ouidane',
+    img: binLake,
+    fr: { name: 'Lac Bin El Ouidane', place: 'Lac de barrage · province d’Azilal' },
+    ar: { name: 'بحيرة بين الويدان', place: 'بحيرة سد · إقليم أزيلال' },
+  },
+  {
+    id: 'mgoun',
+    img: mgoun,
+    fr: { name: 'Ighil M’Goun', place: '4 071 m · Géoparc UNESCO' },
+    ar: { name: 'إيغيل مغون', place: '4071 م · الحديقة الجيولوجية لليونسكو' },
+  },
+  {
+    id: 'imi-n-ifri',
+    img: imiStairs,
+    fr: { name: 'Imi n’Ifri', place: 'Arche naturelle · Demnate' },
+    ar: { name: 'إيمي نيفري', place: 'قوس طبيعي · دمنات' },
+  },
+  {
+    id: 'azilal-ville',
+    img: azilalCity,
+    fr: { name: 'Azilal', place: 'Chef-lieu · 1 351 m' },
+    ar: { name: 'أزيلال', place: 'عاصمة الإقليم · 1351 م' },
+  },
+]
+
 export const ui = {
   fr: {
     brand: 'Azilal',
     brandSub: 'Haut Atlas · Maroc',
     nav: { home: 'Accueil', sites: 'Sites', guides: 'Guides', hotels: 'Hébergements', info: 'Infos pratiques' },
     langLabel: 'Langue',
+    theme: { toDark: 'Passer au thème sombre', toLight: 'Passer au thème clair' },
     switchTo: 'العربية',
     hero: {
       kicker: 'Royaume du Maroc · Béni Mellal-Khénifra',
@@ -39,6 +82,11 @@ export const ui = {
       ctaSites: 'Découvrir les sites',
       ctaGuides: 'Trouver un guide',
       scroll: 'Faites défiler',
+      carousel: 'Photos des sites d’Azilal',
+      prevSlide: 'Photo précédente',
+      nextSlide: 'Photo suivante',
+      goToSlide: 'Voir la photo',
+      photoCredit: 'Photo : Wikimedia Commons · licence libre',
       stats: [
         ['1 351 m', 'altitude de la ville'],
         ['44 841', 'habitants'],
@@ -152,6 +200,7 @@ export const ui = {
     brandSub: 'الأطلس المتوسط · المغرب',
     nav: { home: 'الرئيسية', sites: 'المواقع', guides: 'المرشدون', hotels: 'الإقامة', info: 'معلومات عملية' },
     langLabel: 'اللغة',
+    theme: { toDark: 'الانتقال إلى الوضع الليلي', toLight: 'الانتقال إلى الوضع النهاري' },
     switchTo: 'Français',
     hero: {
       kicker: 'المملكة المغربية · بني ملال-خنيفرة',
@@ -161,6 +210,11 @@ export const ui = {
       ctaSites: 'اكتشف المواقع',
       ctaGuides: 'ابحث عن مرشد',
       scroll: 'مرّر للأسفل',
+      carousel: 'صور مواقع أزيلال',
+      prevSlide: 'الصورة السابقة',
+      nextSlide: 'الصورة التالية',
+      goToSlide: 'اعرض الصورة',
+      photoCredit: 'الصورة: ويكيميديا كومنز · رخصة حرة',
       stats: [
         ['1351 م', 'ارتفاع المدينة'],
         ['44841', 'نسمة'],

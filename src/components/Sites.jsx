@@ -25,7 +25,7 @@ export default function Sites() {
                 <button
                   type="button"
                   onClick={() => setActive(site)}
-                  className="group flex h-full w-full flex-col overflow-hidden rounded-[1.5rem] border border-ink/10 bg-bone text-start card-shadow transition duration-500 hover:-translate-y-1 hover:border-clay/40"
+                  className="group flex h-full w-full flex-col overflow-hidden rounded-[1.5rem] border border-ink/10 bg-panel/70 text-start card-shadow transition duration-500 hover:-translate-y-1 hover:border-clay/40"
                 >
                   <span className="relative block aspect-[4/3] overflow-hidden">
                     <img
@@ -44,7 +44,7 @@ export default function Sites() {
                     <span className="mt-2 block text-sm text-ink/65">{c.tagline}</span>
                     <span className="mt-4 flex flex-wrap gap-2">
                       {c.chips.map(([label, value]) => (
-                        <span key={label} className="rounded-full border border-ink/10 bg-white/60 px-2.5 py-1 text-[11px] text-ink/70">
+                        <span key={label} className="rounded-full border border-ink/10 bg-panel/60 px-2.5 py-1 text-[11px] text-ink/70">
                           <span className="text-ink/45">{label} · </span>
                           {value}
                         </span>
@@ -67,10 +67,10 @@ export default function Sites() {
           <article>
             <div className="relative aspect-[16/10] w-full overflow-hidden sm:rounded-t-[1.75rem]">
               <img src={active.img} alt={current.name} className="h-full w-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/10 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-night/75 via-night/10 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-5 md:p-7">
-                <h3 className="display text-2xl text-bone md:text-4xl">{current.name}</h3>
-                <p className="mt-1 text-sm text-bone/85">{current.tagline}</p>
+                <h3 className="display text-2xl text-cream md:text-4xl">{current.name}</h3>
+                <p className="mt-1 text-sm text-cream/85">{current.tagline}</p>
               </div>
             </div>
             <div className="space-y-6 p-5 md:p-8">

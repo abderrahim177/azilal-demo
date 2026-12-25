@@ -1,4 +1,5 @@
 import { LanguageProvider } from './i18n/LanguageProvider'
+import { ThemeProvider } from './i18n/ThemeProvider'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -11,21 +12,23 @@ import { Divider } from './components/Motif'
 
 export default function App() {
   return (
-    <LanguageProvider>
-      <div className="min-h-screen bg-bone text-ink">
-        <Nav />
-        <main>
-          <Hero />
-          <About />
-          <Divider />
-          <Sites />
-          <Divider />
-          <Guides />
-          <Hotels />
-          <Info />
-        </main>
-        <Footer />
-      </div>
-    </LanguageProvider>
+    <ThemeProvider>
+      <LanguageProvider>
+        <div className="min-h-screen bg-bone text-ink">
+          <Nav />
+          <main>
+            <Hero />
+            <About />
+            <Divider />
+            <Sites />
+            <Divider />
+            <Guides />
+            <Hotels />
+            <Info />
+          </main>
+          <Footer />
+        </div>
+      </LanguageProvider>
+    </ThemeProvider>
   )
 }

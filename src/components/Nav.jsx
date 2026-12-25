@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { ui } from '../data/content'
 import { useLang } from '../i18n/LanguageProvider'
 import LanguageSwitch from './LanguageSwitch'
+import ThemeSwitch from './ThemeSwitch'
 import { Menu, Close } from './Icons'
 import { Tifinagh } from './Motif'
 
@@ -41,12 +42,12 @@ export default function Nav() {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 md:px-10">
         <a href="#accueil" className="group flex items-center gap-3" aria-label={t.brand}>
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-clay text-bone shadow-sm transition group-hover:bg-clay-deep">
+          <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent text-cream shadow-sm transition group-hover:bg-accent-hover">
             <Tifinagh className="h-5 w-5" />
           </span>
-          <span className="leading-tight">
+          <span className="min-w-0 leading-tight">
             <span className="block display text-xl text-ink">{t.brand}</span>
-            <span className="block text-[10px] uppercase tracking-[0.22em] text-ink/55">{t.brandSub}</span>
+            <span className="block whitespace-nowrap text-[10px] uppercase tracking-[0.18em] text-ink/55">{t.brandSub}</span>
           </span>
         </a>
 
@@ -59,7 +60,10 @@ export default function Nav() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <LanguageSwitch className="hidden sm:inline-flex" />
+          <ThemeSwitch labels={t.theme} />
+          <div className="hidden sm:block">
+            <LanguageSwitch />
+          </div>
           <button
             type="button"
             onClick={() => setOpen(true)}
@@ -99,8 +103,9 @@ export default function Nav() {
               </a>
             ))}
           </nav>
-          <div className="mt-8">
+          <div className="mt-8 flex items-center gap-3">
             <LanguageSwitch />
+            <ThemeSwitch labels={t.theme} />
           </div>
         </div>
       )}

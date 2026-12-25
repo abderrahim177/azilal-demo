@@ -25,7 +25,7 @@ export default function Modal({ open, onClose, children, label, closeLabel = 'Fe
 
   return createPortal(
     <div className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={label}>
-      <div className="absolute inset-0 bg-ink/60 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
+      <div className="absolute inset-0 bg-night/60 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
       <div
         ref={panelRef}
         tabIndex={-1}
@@ -35,7 +35,7 @@ export default function Modal({ open, onClose, children, label, closeLabel = 'Fe
           type="button"
           onClick={onClose}
           aria-label={closeLabel}
-          className="absolute end-4 top-4 z-20 grid h-10 w-10 place-items-center rounded-full bg-bone/90 text-ink shadow-sm backdrop-blur transition hover:bg-clay hover:text-bone"
+          className="absolute end-4 top-4 z-20 grid h-10 w-10 place-items-center rounded-full bg-bone/90 text-ink shadow-sm backdrop-blur transition hover:bg-accent hover:text-cream"
         >
           <Close className="h-5 w-5" />
         </button>

@@ -5,6 +5,19 @@
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#B24A2B" />
+    <script>
+      // Pose le thème avant le premier rendu : pas de flash de la mauvaise couleur.
+      (function () {
+        try {
+          var saved = localStorage.getItem('azilal.theme')
+          if (saved !== 'dark' && saved !== 'light') {
+            saved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          }
+          document.documentElement.dataset.theme = saved
+          document.documentElement.style.colorScheme = saved
+        } catch (e) { /* mode privé */ }
+      })()
+    </script>
     <title>Azilal — au cœur du Haut Atlas | أزيلال، قلب الأطلس المتوسط</title>
     <meta name="description" content="Guide bilingue de la ville d’Azilal : cascades d’Ouzoud, vallée d’Aït Bouguemez, lac Bin El Ouidane, guides locaux et hébergements. دليل أزيلال بالعربية والفرنسية." />
     <meta property="og:title" content="Azilal — au cœur du Haut Atlas" />

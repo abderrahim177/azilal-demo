@@ -6,7 +6,7 @@ export default function LanguageSwitch({ tone = 'light', className = '' }) {
     'relative inline-flex items-center rounded-full border p-1 text-[13px] font-medium transition'
   const skin =
     tone === 'dark'
-      ? 'border-bone/25 bg-bone/10 text-bone'
+      ? 'border-cream/25 bg-cream/10 text-cream'
       : 'border-ink/15 bg-bone/70 text-ink'
   return (
     <div className={`${base} ${skin} ${className}`} role="group" aria-label="FR / AR">
@@ -14,7 +14,7 @@ export default function LanguageSwitch({ tone = 'light', className = '' }) {
         type="button"
         onClick={() => setLang('fr')}
         aria-pressed={lang === 'fr'}
-        className={`rounded-full px-3 py-1 transition ${lang === 'fr' ? 'bg-clay text-bone shadow-sm' : 'hover:text-clay'}`}
+        className={`rounded-full px-3 py-1 transition ${lang === 'fr' ? 'bg-accent text-cream shadow-sm' : 'hover:text-clay'}`}
       >
         FR
       </button>
@@ -23,7 +23,7 @@ export default function LanguageSwitch({ tone = 'light', className = '' }) {
         onClick={() => setLang('ar')}
         aria-pressed={lang === 'ar'}
         lang="ar"
-        className={`rounded-full px-3 py-1 transition ${lang === 'ar' ? 'bg-clay text-bone shadow-sm' : 'hover:text-clay'}`}
+        className={`rounded-full px-3 py-1 transition ${lang === 'ar' ? 'bg-accent text-cream shadow-sm' : 'hover:text-clay'}`}
       >
         العربية
       </button>

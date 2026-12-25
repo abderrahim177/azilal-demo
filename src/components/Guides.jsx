@@ -26,7 +26,7 @@ export default function Guides() {
                 <button
                   type="button"
                   onClick={() => setActive(guide)}
-                  className="group flex h-full w-full flex-col overflow-hidden rounded-[1.5rem] border border-ink/10 bg-white/55 p-5 text-start backdrop-blur transition duration-500 hover:-translate-y-1 hover:border-olive/40 hover:bg-white/80"
+                  className="group flex h-full w-full flex-col overflow-hidden rounded-[1.5rem] border border-ink/10 bg-panel/55 p-5 text-start backdrop-blur transition duration-500 hover:-translate-y-1 hover:border-olive/40 hover:bg-panel/80"
                 >
                   <span className="flex items-start justify-between gap-3">
                     <span className="grid h-12 w-12 place-items-center rounded-2xl bg-olive/10 text-olive">
@@ -63,7 +63,7 @@ export default function Guides() {
         </div>
 
         <Reveal delay={80}>
-          <p className="mt-8 max-w-3xl rounded-2xl border border-ink/10 bg-white/50 p-4 text-xs leading-relaxed text-ink/55">
+          <p className="mt-8 max-w-3xl rounded-2xl border border-ink/10 bg-panel/50 p-4 text-xs leading-relaxed text-ink/55">
             {t.guides.note}
           </p>
         </Reveal>
@@ -74,10 +74,10 @@ export default function Guides() {
           <article>
             <div className="relative aspect-[16/9] w-full overflow-hidden sm:rounded-t-[1.75rem]">
               <img src={active.img} alt={current.name} className="h-full w-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-night/80 via-night/20 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-5 md:p-7">
-                <p className="text-[11px] uppercase tracking-[0.24em] text-bone/70">{current.role}</p>
-                <h3 className="mt-1 display text-2xl text-bone md:text-3xl">{current.name}</h3>
+                <p className="text-[11px] uppercase tracking-[0.24em] text-cream/70">{current.role}</p>
+                <h3 className="mt-1 display text-2xl text-cream md:text-3xl">{current.name}</h3>
               </div>
             </div>
 
@@ -88,7 +88,7 @@ export default function Guides() {
                   [t.guides.duration, current.duration],
                   [t.guides.area, current.area],
                 ].map(([label, value]) => (
-                  <div key={label} className="rounded-xl border border-ink/10 bg-white/60 p-3">
+                  <div key={label} className="rounded-xl border border-ink/10 bg-panel/60 p-3">
                     <dt className="text-[10px] uppercase tracking-[0.18em] text-ink/45">{label}</dt>
                     <dd className="mt-1 text-sm text-ink/85">{value}</dd>
                   </div>
@@ -123,7 +123,7 @@ export default function Guides() {
                     ))}
                   </ul>
                 </div>
-                <div className="rounded-2xl border border-ink/10 bg-white/50 p-4">
+                <div className="rounded-2xl border border-ink/10 bg-panel/50 p-4">
                   <h4 className="text-[11px] uppercase tracking-[0.2em] text-ink/50">{t.guides.notIncluded}</h4>
                   <ul className="mt-2 space-y-1.5 text-sm text-ink/70">
                     {current.notIncluded.map((x) => (
@@ -138,7 +138,7 @@ export default function Guides() {
 
               <div>
                 <h4 className="text-[11px] uppercase tracking-[0.24em] text-clay">{t.guides.prices}</h4>
-                <dl className="mt-3 divide-y divide-ink/10 rounded-2xl border border-ink/10 bg-white/60">
+                <dl className="mt-3 divide-y divide-ink/10 rounded-2xl border border-ink/10 bg-panel/60">
                   {current.prices.map(([label, value]) => (
                     <div key={label} className="flex items-center justify-between gap-4 px-4 py-2.5">
                       <dt className="text-sm text-ink/70">{label}</dt>
@@ -151,7 +151,7 @@ export default function Guides() {
               <a
                 href="#contact"
                 onClick={() => setActive(null)}
-                className="inline-flex items-center gap-2 rounded-full bg-clay px-5 py-2.5 text-sm font-medium text-bone transition hover:bg-clay-deep"
+                className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-cream transition hover:bg-accent-hover"
               >
                 {t.guides.request}
                 <Arrow className="h-4 w-4" />

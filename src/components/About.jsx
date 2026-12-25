@@ -41,7 +41,7 @@ export default function About() {
               </div>
             </Reveal>
             <Reveal delay={120}>
-              <dl className="mt-6 grid gap-4 rounded-[1.5rem] border border-ink/10 bg-white/50 p-5 backdrop-blur sm:grid-cols-2">
+              <dl className="mt-6 grid gap-4 rounded-[1.5rem] border border-ink/10 bg-panel/50 p-5 backdrop-blur sm:grid-cols-2">
                 <div className="sm:col-span-2 text-[11px] uppercase tracking-[0.24em] text-olive">{t.about.factsTitle}</div>
                 {t.about.facts.map(([label, value]) => (
                   <div key={label} className="border-t border-ink/10 pt-2">

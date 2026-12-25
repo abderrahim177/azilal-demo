@@ -15,7 +15,7 @@ export default function Info() {
 
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
           <Reveal className="h-full">
-            <div className="h-full rounded-[1.5rem] border border-ink/10 bg-white/55 p-6">
+            <div className="h-full rounded-[1.5rem] border border-ink/10 bg-panel/55 p-6">
               <h3 className="flex items-center gap-2 text-sm font-semibold text-ink">
                 <Pin className="h-4 w-4 text-clay" />
                 {t.info.accessTitle}
@@ -32,7 +32,7 @@ export default function Info() {
           </Reveal>
 
           <Reveal delay={90} className="h-full">
-            <div className="h-full rounded-[1.5rem] border border-ink/10 bg-white/55 p-6">
+            <div className="h-full rounded-[1.5rem] border border-ink/10 bg-panel/55 p-6">
               <h3 className="flex items-center gap-2 text-sm font-semibold text-ink">
                 <Sun className="h-4 w-4 text-saffron" />
                 {t.info.whenTitle}
@@ -49,7 +49,7 @@ export default function Info() {
           </Reveal>
 
           <Reveal delay={180} className="h-full">
-            <div className="h-full rounded-[1.5rem] border border-ink/10 bg-white/55 p-6">
+            <div className="h-full rounded-[1.5rem] border border-ink/10 bg-panel/55 p-6">
               <h3 className="flex items-center gap-2 text-sm font-semibold text-ink">
                 <Clock className="h-4 w-4 text-olive" />
                 {t.info.tipsTitle}
@@ -69,16 +69,16 @@ export default function Info() {
         <Reveal delay={80}>
           <div
             id="contact"
-            className="mt-10 overflow-hidden rounded-[1.75rem] border border-clay/20 bg-gradient-to-br from-clay to-clay-deep p-8 text-bone md:p-12"
+            className="mt-10 overflow-hidden rounded-[1.75rem] border border-clay/20 bg-gradient-to-br from-band to-band-deep p-8 text-cream md:p-12"
           >
             <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <div className="max-w-2xl">
                 <h3 className="display text-2xl md:text-3xl">{t.info.ctaTitle}</h3>
-                <p className="mt-3 text-sm text-bone/80 md:text-base">{t.info.ctaText}</p>
+                <p className="mt-3 text-sm text-cream/80 md:text-base">{t.info.ctaText}</p>
               </div>
               <a
                 href="#sites"
-                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-bone px-6 py-3 text-sm font-medium text-clay transition hover:bg-white"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-cream px-6 py-3 text-sm font-medium text-band-deep transition hover:bg-white"
               >
                 {t.hero.ctaSites}
                 <Arrow className="h-4 w-4" />
