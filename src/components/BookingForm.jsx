@@ -172,7 +172,7 @@ export default function BookingForm({ kind, target, t, lang, onBack, onClose }) 
             {recap.map(([label, value]) => (
               <div key={label} className="flex items-baseline justify-between gap-4 py-2.5">
                 <dt className="text-[11px] uppercase tracking-[0.14em] text-ink/45">{label}</dt>
-                <dd className="max-w-[60%] break-words text-end text-sm text-ink">{value}</dd>
+                <dd className="max-w-[60%] break-words text-end text-sm text-ink"><bdi>{value}</bdi></dd>
               </div>
             ))}
           </dl>
