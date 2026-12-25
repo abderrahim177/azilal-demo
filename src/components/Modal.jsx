@@ -29,7 +29,7 @@ export default function Modal({ open, onClose, children, label, closeLabel = 'Fe
       <div
         ref={panelRef}
         tabIndex={-1}
-        className="relative z-10 max-h-[92svh] w-full overflow-y-auto overscroll-contain rounded-t-[1.75rem] bg-bone shadow-2xl outline-none sm:max-w-3xl sm:rounded-[1.75rem]"
+        className="modal-panel relative z-10 max-h-[92svh] w-full overflow-y-auto overscroll-contain rounded-t-[1.75rem] bg-bone shadow-2xl outline-none sm:max-w-3xl sm:rounded-[1.75rem]"
       >
         <button
           type="button"

@@ -3,12 +3,14 @@ import { ui, hotels } from '../data/content'
 import { useLang } from '../i18n/LanguageProvider'
 import Reveal from './Reveal'
 import Modal from './Modal'
-import { Arrow, Pin } from './Icons'
+import { Arrow, Calendar, Pin } from './Icons'
+import BookingForm from './BookingForm'
 
 export default function Hotels() {
   const { lang } = useLang()
   const t = ui[lang]
   const [active, setActive] = useState(null)
+  const [booking, setBooking] = useState(false)
   const current = active ? active[lang] : null
   const unitLabel = (item) => (item.unit === 'person' ? t.hotels.person : t.hotels.night)
 
@@ -79,8 +81,18 @@ export default function Hotels() {
         </Reveal>
       </div>
 
-      <Modal open={!!active} onClose={() => setActive(null)} label={current?.name} closeLabel={t.sites.close}>
-        {current && (
+      <Modal open={!!active} onClose={() => { setActive(null); setBooking(false) }} label={current?.name} closeLabel={t.sites.close}>
+        {current && booking && (
+          <BookingForm
+            kind="hotel"
+            target={active}
+            t={t}
+            lang={lang}
+            onBack={() => setBooking(false)}
+            onClose={() => { setActive(null); setBooking(false) }}
+          />
+        )}
+        {current && !booking && (
           <article className="bg-bone text-ink">
             <div className="relative aspect-[16/9] w-full overflow-hidden sm:rounded-t-[1.75rem]">
               <img src={active.img} alt={current.name} className="h-full w-full object-cover" />
@@ -129,13 +141,22 @@ export default function Hotels() {
                     href={current.site}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-xs font-medium text-cream transition hover:bg-olive-deep"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 px-4 py-2 text-xs font-medium text-ink transition hover:border-clay hover:text-clay"
                   >
                     {t.hotels.website}
                     <Arrow className="h-3.5 w-3.5" />
                   </a>
                 )}
               </div>
+
+              <button
+                type="button"
+                onClick={() => setBooking(true)}
+                className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-cream shadow-lg shadow-accent/20 transition hover:bg-accent-hover"
+              >
+                <Calendar className="h-4 w-4" />
+                {t.booking.openHotel}
+              </button>
             </div>
           </article>
         )}

@@ -4,12 +4,14 @@ import { useLang } from '../i18n/LanguageProvider'
 import Reveal from './Reveal'
 import SectionHead from './SectionHead'
 import Modal from './Modal'
-import { Arrow, Globe, Clock, Pin } from './Icons'
+import { Arrow, Calendar, Globe, Clock, Pin } from './Icons'
+import BookingForm from './BookingForm'
 
 export default function Guides() {
   const { lang } = useLang()
   const t = ui[lang]
   const [active, setActive] = useState(null)
+  const [booking, setBooking] = useState(false)
   const current = active ? active[lang] : null
   const unitLabel = (item) => (item.unit === 'person' ? t.guides.perPerson : t.guides.perGroup)
 
@@ -69,8 +71,18 @@ export default function Guides() {
         </Reveal>
       </div>
 
-      <Modal open={!!active} onClose={() => setActive(null)} label={current?.name} closeLabel={t.sites.close}>
-        {current && (
+      <Modal open={!!active} onClose={() => { setActive(null); setBooking(false) }} label={current?.name} closeLabel={t.sites.close}>
+        {current && booking && (
+          <BookingForm
+            kind="guide"
+            target={active}
+            t={t}
+            lang={lang}
+            onBack={() => setBooking(false)}
+            onClose={() => { setActive(null); setBooking(false) }}
+          />
+        )}
+        {current && !booking && (
           <article>
             <div className="relative aspect-[16/9] w-full overflow-hidden sm:rounded-t-[1.75rem]">
               <img src={active.img} alt={current.name} className="h-full w-full object-cover" />
@@ -148,14 +160,24 @@ export default function Guides() {
                 </dl>
               </div>
 
-              <a
-                href="#contact"
-                onClick={() => setActive(null)}
-                className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-cream transition hover:bg-accent-hover"
-              >
-                {t.guides.request}
-                <Arrow className="h-4 w-4" />
-              </a>
+              <div className="flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => setBooking(true)}
+                  className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-cream shadow-lg shadow-accent/20 transition hover:bg-accent-hover"
+                >
+                  <Calendar className="h-4 w-4" />
+                  {t.booking.openGuide}
+                </button>
+                <a
+                  href="#contact"
+                  onClick={() => setActive(null)}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-clay transition hover:underline"
+                >
+                  {t.guides.request}
+                  <Arrow className="h-3.5 w-3.5" />
+                </a>
+              </div>
             </div>
           </article>
         )}
